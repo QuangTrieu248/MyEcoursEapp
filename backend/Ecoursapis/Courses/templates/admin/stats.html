@@ -1,0 +1,90 @@
+{% extends 'admin/base_site.html' %}
+
+{% block content %}
+<h1>THỐNG KÊ KHÓA HỌC</h1>
+<p>Dữ liệu test: {{category_stats_course}}</p>
+<p>Dữ liệu test: {{course_stats_lesson }}</p>
+    <p>Du lieu thong ke so khoa hoc cua 1 chu de</p>
+    <ul>
+    {% for s in category_stats_course %}
+        <li>{{ s.id }}</li>
+        <li>Chu de: {{ s.name }}</li>
+        <li>So khoa hoc: {{ s.total_courses}}</li>
+    {% endfor %}
+    </ul>
+    <p>Du lieu thong ke bai hoc cua 1 khoa hoc</p>
+    <ul>
+        {% for l in course_stats_lesson %}
+            <li>{{ l.id }}</li>
+            <li>Khoa hoc:  {{ l.subject}}</li>
+            <li>So Bai: {{ l.total_lesson}}</li>
+        {% endfor %}
+    </ul>
+
+<div style="width:50%">
+  <canvas id="myChart"></canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div style="width:30%">
+  <canvas id="myChart1"></canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const ctx = document.getElementById('myChart');
+  let data = []
+  let label_obj = []
+  {% for c in category_stats_course %}
+      data.push({{ c.total_courses }})
+      label_obj.push('{{ c.name }}')
+  {% endfor %}
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: label_obj,
+      datasets: [{
+        label: '# of Votes',
+        data: data,
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>
+{##}
+{#<script>#}
+{#  const ctx = document.getElementById('myChart1');#}
+{#  let data1 = []#}
+{#  let label_obj1 = []#}
+{#  {% for l in course_stats_lesson %}#}
+{#      data1.push({{ l.total_lesson }})#}
+{#      label_obj1.push('{{ l.subject}}')#}
+{#  {% endfor %}#}
+{#  new Chart(ctx, {#}
+{#    type: 'bar',#}
+{#    data: {#}
+{#      labels: label_obj1,#}
+{#      datasets: [{#}
+{#        label: '# of Votes',#}
+{#        data: data1,#}
+{#        borderWidth: 1#}
+{#      }]#}
+{#    },#}
+{#    options: {#}
+{#      scales: {#}
+{#        y: {#}
+{#          beginAtZero: true#}
+{#        }#}
+{#      }#}
+{#    }#}
+{#  });#}
+{#</script>#}
+{##}
+{% endblock %}
